@@ -39,10 +39,12 @@ project(rtos C CXX ASM)
 pico_sdk_init()
 
 
+add_subdirectory(tiny-AES-c)
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(rtos main.cpp)
+add_executable(rtos main.cpp
+                    crypto.cpp)
 
 
                             
@@ -61,6 +63,7 @@ pico_enable_stdio_usb(rtos 0)
 # Add the standard include files to the build
 target_include_directories(rtos PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
+        ${CMAKE_CURRENT_LIST_DIR}/tiny-AES-c
 )
 
 
@@ -68,7 +71,8 @@ target_link_libraries(rtos PRIVATE
 pico_multicore
 pico_stdlib
 FreeRTOS-Kernel
-FreeRTOS-Kernel-Heap4)
+FreeRTOS-Kernel-Heap4
+tiny-aes)
 
 # Add any user requested libraries
 # target_link_libraries(rtos message_lib 
