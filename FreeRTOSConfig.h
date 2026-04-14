@@ -104,11 +104,11 @@
 */
 
 // Single Core
-#define configNUMBER_OF_CORES                       	1
-#define configTICK_CORE                         					0
-#define configRUN_MULTIPLE_PRIORITIES         0
-#define configUSE_CORE_AFFINITY                 		0
-#define configNUM_CORES 											configNUMBER_OF_CORES  //SDK still relies on this
+#define configNUMBER_OF_CORES                   1
+#define configTICK_CORE                         0
+#define configRUN_MULTIPLE_PRIORITIES           0
+#define configUSE_CORE_AFFINITY                 0
+#define configNUM_CORES 						configNUMBER_OF_CORES  //SDK still relies on this
 
 
 /* RP2040 specific */

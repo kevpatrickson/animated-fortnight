@@ -8,6 +8,8 @@
 #include "task.h"
 #include "queue.h"
 
+// #include "flash_utils.h"
+
 QueueHandle_t queue;
 
 // Task 1: Toggles an LED
@@ -54,9 +56,36 @@ void vTask2(void *pvParameters)
     }
 }
 
+
+
+
+
+// #include <stdio.h>
+// #include "flash_utils.h"
+
+// int main()
+// {
+//     char addr[80];
+
+//     sprintf(addr, "address = %x", ds_get_address_persistent());
+//     return 0;
+// }
+
+extern int ADDR_FILL;
+
 int main(void)
 {
     stdio_init_all();
+
+
+    // printf("address = %x", ds_get_address_fill());
+
+    
+    uint8_t *p, *end;
+ 
+    p = (uint8_t*)&ADDR_FILL;
+    printf("Fill Address: %08X\n", p);
+
 
     test_encrypt_cbc();
     test_decrypt_cbc();

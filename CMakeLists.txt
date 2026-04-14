@@ -74,6 +74,9 @@ FreeRTOS-Kernel
 FreeRTOS-Kernel-Heap4
 tiny-aes)
 
+set_target_properties(rtos PROPERTIES PICO_TARGET_LINKER_SCRIPT ${CMAKE_CURRENT_LIST_DIR}/memmap_RP2350.ld)
+
+
 # Add any user requested libraries
 # target_link_libraries(rtos message_lib 
 #                                     tinyusb_device
