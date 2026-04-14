@@ -86,6 +86,11 @@ int main(void)
     p = (uint8_t*)&ADDR_FILL;
     printf("Fill Address: %08X\n", p);
 
+    for (int k=0;k<64;k++)
+    {
+        printf("%02X, ", *p++);
+    }
+
 
     test_encrypt_cbc();
     test_decrypt_cbc();
