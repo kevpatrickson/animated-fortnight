@@ -7,7 +7,8 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "queue.h"
-
+// #include "pico/stdio_usb.h"
+#include "pico/bootrom.h"
 // #include "flash_utils.h"
 
 QueueHandle_t queue;
@@ -56,10 +57,6 @@ void vTask2(void *pvParameters)
     }
 }
 
-
-
-
-
 // #include <stdio.h>
 // #include "flash_utils.h"
 
@@ -77,20 +74,28 @@ int main(void)
 {
     stdio_init_all();
 
+    // The project is compiled to use both USB and UART stdio
+    // USB stdio I/O allows board reset and code loading without enabling
+    // bootset mode but we want the debug output to go to the UART
 
-    // printf("address = %x", ds_get_address_fill());
+    // stdio_set_driver_enabled(&stdio_usb, false);
+    stdio_set_driver_enabled(&stdio_uart, true);
 
-    
-    uint8_t *p, *end;
- 
-    p = (uint8_t*)&ADDR_FILL;
+    // printf("Starting\n");
+    // printf("Going to boot mode in 10s");
+    // sleep_ms(10000);
+    //  reset_usb_boot(0, 0);
+
+    uint8_t *p,
+        *end;
+
+    p = (uint8_t *)&ADDR_FILL;
     printf("Fill Address: %08X\n", p);
 
-    for (int k=0;k<64;k++)
+    for (int k = 0; k < 64; k++)
     {
         printf("%02X, ", *p++);
     }
-
 
     test_encrypt_cbc();
     test_decrypt_cbc();
