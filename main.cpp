@@ -1,5 +1,6 @@
 #include <stdio.h>
-
+#include "tusb.h"
+#include <bsp/board_api.h>
 #include "pico/stdlib.h"
 
 #include "crypto.h"
@@ -72,6 +73,18 @@ extern int ADDR_FILL;
 
 int main(void)
 {
+    // Initialize TinyUSB stack
+    board_init();
+    tusb_init();
+
+    // TinyUSB board init callback after init
+    if (board_init_after_tusb)
+    {
+        board_init_after_tusb();
+    }
+
+
+
     stdio_init_all();
 
     // The project is compiled to use both USB and UART stdio
@@ -85,6 +98,22 @@ int main(void)
     // printf("Going to boot mode in 10s");
     // sleep_ms(10000);
     //  reset_usb_boot(0, 0);
+
+
+
+    while (1)
+    {
+
+        // TinyUSB device task | must be called regurlarly
+        tud_task();
+        // sleep_ms(5000);
+        // printf("tick\n");
+
+        // custom tasks
+        // custom_cdc_task();
+    }
+
+
 
     uint8_t *p,
         *end;

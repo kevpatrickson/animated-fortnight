@@ -43,8 +43,10 @@ add_subdirectory(tiny-AES-c)
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(rtos main.cpp
-                    crypto.cpp)
+add_executable( rtos main.cpp
+                src/serial/pico_endpoint.cpp
+                src/serial/usb_descriptors.c
+                crypto.cpp)
 
 
                             
@@ -64,6 +66,7 @@ pico_enable_stdio_usb(rtos 0)
 target_include_directories(rtos PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
         ${CMAKE_CURRENT_LIST_DIR}/tiny-AES-c
+        ${CMAKE_CURRENT_LIST_DIR}/src/serial
 )
 
 
@@ -72,7 +75,11 @@ pico_multicore
 pico_stdlib
 FreeRTOS-Kernel
 FreeRTOS-Kernel-Heap4
-tiny-aes)
+tiny-aes
+tinyusb_device
+tinyusb_board
+
+)
 
 set_target_properties(rtos PROPERTIES PICO_TARGET_LINKER_SCRIPT ${CMAKE_CURRENT_LIST_DIR}/memmap_RP2350.ld)
 
